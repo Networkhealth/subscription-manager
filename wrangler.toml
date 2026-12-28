@@ -1,0 +1,8 @@
+name = "subscription-manager"
+compatibility_date = "2026-12-28"
+pages_build_output_dir = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "subscription-manager"
+database_id = "0a420aab-2866-4b29-b4d5-978dca8e9098"

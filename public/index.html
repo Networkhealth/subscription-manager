@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827"><title>مدیریت مشتریان سرویس</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="login-wrap" id="login">
+  <form class="login-card" id="loginForm">
+    <div class="brand-mark">◈</div><h1>مدیریت سرویس‌ها</h1><p>برای ورود، رمز ادمین را وارد کنید.</p>
+    <label>رمز عبور ادمین<input id="password" type="password" required autocomplete="current-password"></label>
+    <button class="primary full">ورود به پنل</button><div class="error" id="loginError"></div>
+  </form>
+</div>
+<div class="app hidden" id="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">◈</span><div><b>پنل مدیریت</b><small>مشتریان و اشتراک‌ها</small></div></div>
+    <nav><a class="selected" href="#dashboard">▦　داشبورد</a><a href="#customers">▤　مشتریان</a></nav>
+    <button class="logout" id="logout">خروج از حساب ↗</button>
+  </aside>
+  <main>
+    <header><div><h1>داشبورد</h1><p>وضعیت فروش و تمدید سرویس‌ها</p></div><button class="primary" id="addTop">＋ ثبت مشتری جدید</button></header>
+    <section class="stats">
+      <article><span>مشتریان فعال</span><strong id="activeCount">۰</strong><small>دارای اشتراک معتبر</small></article>
+      <article class="warn"><span>در آستانه انقضا</span><strong id="expiringCount">۰</strong><small>۳ روز آینده</small></article>
+      <article class="danger"><span>منقضی‌شده</span><strong id="expiredCount">۰</strong><small>نیازمند تمدید</small></article>
+      <article class="money"><span>دریافتی ماه جاری</span><strong id="revenue">۰</strong><small>بر اساس پرداخت‌های ثبت‌شده</small></article>
+    </section>
+    <section class="panel" id="customers">
+      <div class="panel-head"><div><h2>فهرست مشتریان</h2><p>مدیریت وضعیت، تمدید و سوابق پرداخت</p></div><button class="primary" id="addBtn">＋ مشتری جدید</button></div>
+      <div class="toolbar"><input id="search" placeholder="جست‌وجو بر اساس نام یا موبایل…"><select id="filter"><option value="all">همه مشتریان</option><option value="active">فعال</option><option value="expiring">در آستانه انقضا</option><option value="expired">منقضی‌شده</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>مشتری</th><th>موبایل</th><th>شروع</th><th>پایان سرویس</th><th>مبلغ توافقی</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="customerRows"><tr><td colspan="7" class="empty">در حال دریافت اطلاعات…</td></tr></tbody></table></div>
+      <div class="mobile-list" id="mobileRows"></div>
+    </section>
+    <footer>مدیریت مشتریان و تمدید سرویس‌ها</footer>
+  </main>
+</div>
+<div class="modal hidden" id="customerModal"><form class="dialog" id="customerForm"><div class="modal-head"><div><h2>ثبت مشتری جدید</h2><p>اطلاعات سرویس مشتری را وارد کنید.</p></div><button type="button" class="x" data-close>×</button></div>
+<label>نام مشتری<input name="name" required placeholder="نام و نام خانوادگی"></label>
+<label>شماره موبایل<input name="phone" required inputmode="tel" placeholder="09xxxxxxxxx"></label>
+<div class="two"><label>تاریخ شروع<input name="start_date" type="date" required></label><label>تاریخ پایان<input name="end_date" type="date" required></label></div>
+<label>مبلغ توافق‌شده<input name="agreed_amount" type="number" min="0" value="0" required></label>
+<label>توضیحات<textarea name="notes" rows="2" placeholder="اختیاری"></textarea></label>
+<div class="form-error" id="customerError"></div><div class="actions"><button type="button" class="secondary" data-close>انصراف</button><button class="primary">ثبت مشتری</button></div></form></div>
+<div class="modal hidden" id="renewModal"><form class="dialog" id="renewForm"><div class="modal-head"><div><h2>تمدید سرویس</h2><p id="renewCustomer"></p></div><button type="button" class="x" data-close>×</button></div>
+<input type="hidden" name="id"><div class="two"><label>شروع دوره جدید<input name="start_date" type="date" required></label><label>پایان دوره جدید<input name="end_date" type="date" required></label></div>
+<label>مبلغ دریافت‌شده<input name="amount" type="number" min="0" required></label><label>مبلغ توافقی جدید<input name="agreed_amount" type="number" min="0" required></label>
+<label>تاریخ دریافت وجه<input name="paid_at" type="date" required></label><label>توضیحات پرداخت<textarea name="note" rows="2"></textarea></label>
+<div class="form-error" id="renewError"></div><div class="actions"><button type="button" class="secondary" data-close>انصراف</button><button class="primary">ثبت تمدید و پرداخت</button></div></form></div>
+<div class="modal hidden" id="historyModal"><div class="dialog"><div class="modal-head"><div><h2>سوابق پرداخت</h2><p id="historyName"></p></div><button class="x" data-close>×</button></div><div id="historyContent"></div><div class="actions"><button class="secondary" data-close>بستن</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body></html>
